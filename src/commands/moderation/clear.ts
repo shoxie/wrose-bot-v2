@@ -1,6 +1,8 @@
+import { PermissionFlagsBits } from "discord.js";
 import type { Command } from "../../client.js";
 
 export default {
+  permission: PermissionFlagsBits.ManageMessages,
   run: async (_client, message, args) => {
     const amount = Number(args.find((x) => /^\d+$/.test(x)));
     // Discord only fetches and bulk deletes up to 100 messages at a time

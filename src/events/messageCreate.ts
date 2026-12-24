@@ -28,5 +28,16 @@ export default async (client: BotClient, message: Message) => {
   const command = args.shift()!.toLowerCase();
 
   // If that command doesn't exist, silently exit and do nothing
-  await client.commands.get(command)?.run(client, message, args);
+  const cmd = client.commands.get(command);
+  if (!cmd) return;
+
+  if (
+    cmd.permission &&
+    !message.member?.permissionsIn(message.channel).has(cmd.permission)
+  ) {
+    await message.channel.send("You don't have permission to use this command");
+    return;
+  }
+
+  await cmd.run(client, message, args);
 };

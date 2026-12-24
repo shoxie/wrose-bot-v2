@@ -18,6 +18,8 @@ export interface Command {
     args: string[]
   ) => unknown;
   help: CommandHelp;
+  /** Permission the member needs in the channel to use the command */
+  permission?: bigint;
 }
 
 export interface BotConfig {

@@ -1,7 +1,9 @@
+import { PermissionFlagsBits } from "discord.js";
 import type { Command } from "../../client.js";
 import * as collector from "../../collector/index.js";
 
 export default {
+  permission: PermissionFlagsBits.ManageGuild,
   run: async (client, message, args) => {
     if (!args[0]) return message.channel.send("no id was supplied");
     const user = await client.users.fetch(args[0]).catch(() => null);
