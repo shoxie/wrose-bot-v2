@@ -14,6 +14,14 @@ I build this for my own hobby to rewrite my previous bot. this bot also comes wi
 
 Requirements: Node.js 22.12 or newer, MongoDB, and `ffmpeg` in your PATH (for music).
 
+YouTube songs are streamed with [yt-dlp](https://github.com/yt-dlp/yt-dlp), which needs Python 3.11 or newer. Install it, and run the same command again whenever YouTube changes something and songs stop playing:
+
+```bash
+python3 -m pip install -U "yt-dlp[default]"
+```
+
+Optional settings in `.env`: `YTDLP_PATH` if `yt-dlp` is not in your PATH, and `YTDLP_COOKIES` with the path of a cookies.txt file if YouTube asks to confirm that you are not a bot.
+
 1. In the [Discord Developer Portal](https://discord.com/developers/applications), open your bot and turn on the three **Privileged Gateway Intents**: Presence, Server Members and Message Content. The bot cannot log in without them.
 2. Copy `.env.example` to `.env` and fill it in.
 3. Install and run:

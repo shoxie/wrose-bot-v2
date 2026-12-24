@@ -8,6 +8,7 @@ import mongoose from "mongoose";
 import { Server } from "socket.io";
 import { BotClient, type BotConfig, type Command } from "./client.js";
 import { registerPlayerEvents } from "./functions/music.js";
+import { createYtDlpStream, getYtDlpVersion } from "./functions/ytdlp.js";
 
 const DASHBOARD_PORT = 3000;
 
@@ -60,7 +61,14 @@ await loadEvents();
 await loadCommands();
 
 registerPlayerEvents(client);
-await client.player.extractors.register(YoutubeExtractor, {});
+const ytDlpVersion = await getYtDlpVersion();
+if (ytDlpVersion) console.log(`Using yt-dlp ${ytDlpVersion} for YouTube`);
+else console.warn("yt-dlp is not installed, YouTube songs may not play");
+await client.player.extractors.register(
+  YoutubeExtractor,
+  // Without yt-dlp the extractor falls back to its own YouTube client
+  ytDlpVersion ? { createStream: createYtDlpStream, disablePlayer: true } : {}
+);
 await client.player.extractors.loadMulti(DefaultExtractors);
 
 if (!process.env.MONGO_URL) throw new Error("MONGO_URL is not set");
