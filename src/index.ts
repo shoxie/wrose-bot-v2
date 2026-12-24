@@ -4,7 +4,6 @@ import { createServer } from "node:http";
 import { DefaultExtractors } from "@discord-player/extractor";
 import { YoutubeExtractor } from "discord-player-youtubei";
 import express from "express";
-import mongoose from "mongoose";
 import { Server } from "socket.io";
 import { BotClient, type BotConfig, type Command } from "./client.js";
 import { registerPlayerEvents } from "./functions/music.js";
@@ -70,10 +69,6 @@ await client.player.extractors.register(
   ytDlpVersion ? { createStream: createYtDlpStream, disablePlayer: true } : {}
 );
 await client.player.extractors.loadMulti(DefaultExtractors);
-
-if (!process.env.MONGO_URL) throw new Error("MONGO_URL is not set");
-await mongoose.connect(process.env.MONGO_URL);
-console.log("DATABASE CONNECTED");
 
 await client.login(process.env.token);
 http.listen(DASHBOARD_PORT, () => {

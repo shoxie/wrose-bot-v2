@@ -44,7 +44,7 @@ export default (client: BotClient) => {
     handle("getServerSpotifyData", async (guildID: string) => {
       socket.emit(
         "SPOTIFYDATA",
-        await client.db.spotify.getAllSpotifySongs(guildID)
+        client.db.spotify.getAllSpotifySongs(guildID)
       );
     });
     handle("getServerMusicData", async (guildID: string) => {

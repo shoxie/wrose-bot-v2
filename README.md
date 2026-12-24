@@ -12,7 +12,7 @@ I build this for my own hobby to rewrite my previous bot. this bot also comes wi
 
 ## Setup
 
-Requirements: Node.js 22.12 or newer, MongoDB, and `ffmpeg` in your PATH (for music).
+Requirements: Node.js 22.12 or newer and `ffmpeg` in your PATH (for music).
 
 YouTube songs are streamed with [yt-dlp](https://github.com/yt-dlp/yt-dlp), which needs Python 3.11 or newer. Install it, and run the same command again whenever YouTube changes something and songs stop playing:
 
@@ -33,5 +33,7 @@ npm start
 ```
 
 For development, `npm run dev` runs the TypeScript sources and restarts on changes.
+
+The bot keeps its data in `collector/*.jsonl`, no database server is needed. Back up that folder to keep the chat and song counts.
 
 The dashboard socket listens on port 3000.

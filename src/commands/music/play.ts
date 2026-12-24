@@ -24,7 +24,7 @@ export default {
       console.error(`Could not play "${query}":`, error);
       return message.channel.send("Could not find or play that song");
     }
-    // await client.db.requestedSong.insert(track.title, message.guildId);
+    // client.db.requestedSong.insert(track.title, message.guildId);
 
     return message.channel.send(
       wasPlaying
